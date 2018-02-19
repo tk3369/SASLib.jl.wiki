@@ -38,6 +38,9 @@ end
 Usage
 ```
 metadata("abc.sas7bdat")
+
+handler = SASLib.open("abc.sas7bdat")
+metadata(handler)
 ```
 
 ## Interface Changes
