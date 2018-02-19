@@ -6,6 +6,7 @@
 struct ResultSet
     columns::AbstractVector{AbstractVector}
     names::AbstractVector{Symbol}
+    size::NTuple{2, Int}
 end
 ```
 
