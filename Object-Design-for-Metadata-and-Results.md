@@ -11,10 +11,12 @@ end
 
 Functions
 ```
-getindex(rs::ResultSet, c::Symbol)               # returns column as Vector
-getindex(rs::ResultSet, row::Int, col::Int)      # returns cell 
-getindex(rs::ResultSet, row::Int, col::Symbol)   # returns cell 
-size(rs::ResultSet)                              # returns Tuple(rows, cols)
+getindex(rs::ResultSet, c::Symbol)               # rs[:col]   => one column
+getindex(rs::ResultSet, row::Int, col::Int)      # rs[1,1]    => one cell 
+getindex(rs::ResultSet, row::Int, col::Symbol)   # rs[1,:col] => one cell 
+getindex(rs::ResultSet, row::Int, ::Colon)       # rs[1,:]    => one row (tuple)
+names(rs::ResultSet)                             # names(rs)  => column symbols (vector)
+size(rs::ResultSet)                              # size(rs)   => (rows, cols)
 start, next, done                                # iterator, use NamedTuple?
 ```
 
