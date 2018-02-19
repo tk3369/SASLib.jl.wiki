@@ -4,8 +4,8 @@
 
 ```
 struct ResultSet
-    data::Vector{Vector}
-    names::Vector{Symbol}
+    columns::AbstractVector{AbstractVector}
+    names::AbstractVector{Symbol}
 end
 ```
 
