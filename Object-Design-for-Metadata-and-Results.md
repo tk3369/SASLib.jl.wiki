@@ -37,6 +37,8 @@ Note: A design decision is made here to NOT include _file-specific_ meta data in
 
 ### Metadata
 
+SAS file-specific metadata is represented with this structure:
+
 ```
 struct Metadata
     filename::AbstractString
