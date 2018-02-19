@@ -1,3 +1,3 @@
 Welcome to the SASLib.jl wiki!
 
-- [Object design for meta data and results](objectdesign)
+- [Object Design for Metadata and Results](Object Design for Metadata and Results)
