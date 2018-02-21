@@ -14,7 +14,6 @@ struct ResultSet
     columns::AbstractVector{AbstractVector}
     names::AbstractVector{Symbol}
     size::NTuple{2, Int}
-    perf::PerfStat        # see definition below
 end
 ```
 
@@ -23,7 +22,6 @@ Accessors
 names(rs)
 columns(rs)
 size(rs)
-perf(rs)
 ```
 
 Usage
@@ -66,19 +64,6 @@ eltype(metadata, :ACTUAL)      # Float64
 ```
 
 Note: Direct field access is encouraged for metadata.
-
-## Performance Statistics
-
-Performance statistics captured for any read operation is stored as follows:
-
-```
-struct PerfStat
-    total::Dates.Millisecond
-    read::Dates.Millisecond
-    conversion::Dates.Millisecond
-end
-```
-Note: Direct field access is encouraged for PerfStat.
 
 ## Interface Changes
 
