@@ -46,21 +46,18 @@ Note: A design decision is made here to NOT include _file-specific_ meta data in
 
 ### Metadata
 
-SAS file-specific metadata is represented with this structure:
+Metadata contains information about a SAS data file.
 
-```
-struct Metadata
-    filename::AbstractString
-    encoding::AbstractString          # e.g. "ISO8859-1"
-    endianness::Symbol                # :LittleEndian, :BigEndian
-    compression::Symbol               # :RDC, :RLE, or :none
-    pagesize::Int
-    npages::Int
-    nrows::Int
-    ncols::Int
-    columnsinfo::Vector{Pair{Symbol, DataType}}  # Float64 or String
-end
-```
+*Fields*
+- `filename`: file name/path of the SAS data set
+- `encoding`: file encoding e.g. "ISO8859-1"
+- `endianness`: either `:LittleEndian`` or `:BigEndian`
+- `compression`: could be `:RLE`, `:RDC`, or `:none`
+- `pagesize`: size of each data page in bytes
+- `npages`: number of pages in the file
+- `nrows`: number of data rows in the file
+- `ncols`: number of data columns in the file
+- `columnsinfo`: vector of column symbols and their respective types (Float64 or String)
 
 Usage
 ```
