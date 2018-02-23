@@ -7,15 +7,14 @@ See issues
 
 ### ResultSet
 
-A `ResultSet` may be returned by `reasas` or `read` functions.
+ResultSet is the primary object that represents data returned from 
+reading a SAS data file.  ResultSet implements the Base.Iteration
+interface as well as the IterableTables.jl interface.
 
-```
-struct ResultSet
-    columns::AbstractVector{AbstractVector}
-    names::AbstractVector{Symbol}
-    size::NTuple{2, Int}
-end
-```
+*Fields*
+- `columns`: a vector of columns, each being a vector itself
+- `names`: a vector of column symbols
+- `size`: a tuple (nrows, ncols)
 
 *Accessors*
 - `columns(::ResultSet)`
@@ -25,16 +24,16 @@ end
 
 *Single Row/Column Indexing*
 - `rs[i]` returns a tuple for row `i`
-- `rs[:c]` returns a vector for column with symbol `c`
+- `rs[:c]` returns a vector for column `c`
 
-*Multi Row/Column Indexing*
+*Multiple Row/Column Indexing*
 - `rs[i:j]` returns a view of ResultSet with rows between `i` and `j`
-- `rs[c...]` returns a view of ResultSet with columns specified
+- `rs[:c...]` returns a view of ResultSet with columns specified
 
 *Cell Indexing*
 - `rs[i,j]` returns a single value for row `i` column `j`
-- `rs[i,c]` returns a single value for row `i` column symbol `c`
-- Specific cell can be assigned with the above indexing methods
+- `rs[i,:c]` returns a single value for row `i` column `c` e.g. `rs[:A, :B]`
+- Specific cell can be assigned using the above indexing methods
 
 Usage
 ```
@@ -54,7 +53,7 @@ struct Metadata
     filename::AbstractString
     encoding::AbstractString          # e.g. "ISO8859-1"
     endianness::Symbol                # :LittleEndian, :BigEndian
-    compression::Symbol               # :RDC, :RLE
+    compression::Symbol               # :RDC, :RLE, or :none
     pagesize::Int
     npages::Int
     nrows::Int
