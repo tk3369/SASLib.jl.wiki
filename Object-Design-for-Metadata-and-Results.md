@@ -17,12 +17,24 @@ struct ResultSet
 end
 ```
 
-Accessors
-```
-names(rs)
-columns(rs)
-size(rs)
-```
+*Accessors*
+- `columns(::ResultSet)`
+- `names(::ResultSet)`
+- `size(::ResultSet)`
+- `size(::ResultSet, dim::Integer)`
+
+*Single Row/Column Indexing*
+- `rs[i]` returns a tuple for row `i`
+- `rs[:c]` returns a vector for column with symbol `c`
+
+*Multi Row/Column Indexing*
+- `rs[i:j]` returns a view of ResultSet with rows between `i` and `j`
+- `rs[c...]` returns a view of ResultSet with columns specified
+
+*Cell Indexing*
+- `rs[i,j]` returns a single value for row `i` column `j`
+- `rs[i,c]` returns a single value for row `i` column symbol `c`
+- Specific cell can be assigned with the above indexing methods
 
 Usage
 ```
@@ -47,8 +59,7 @@ struct Metadata
     npages::Int
     nrows::Int
     ncols::Int
-    columnsinfo::Vector{Pair{Symbol, Type}}          # Column, array type (not element type)
-    columnslayout::Vector{Tuple{Symbol, Int, Int}}   # Column, offset, length e.g. (:COUNTRY, 40, 10)
+    columnsinfo::Vector{Pair{Symbol, DataType}}  # Float64 or String
 end
 ```
 
@@ -58,9 +69,6 @@ metadata("abc.sas7bdat")
 
 handler = SASLib.open("abc.sas7bdat")
 metadata(handler)
-
-coltype(metadata, :ACTUAL)     # Array{Float64,1}
-eltype(metadata, :ACTUAL)      # Float64
 ```
 
 Note: Direct field access is encouraged for metadata.
